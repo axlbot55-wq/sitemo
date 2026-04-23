@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemo.ph — Fast Websites for Fitness Professionals</title>
+<meta name="description" content="Fast, affordable websites for Filipino fitness professionals. Launch in days with optional domain and hosting included.">
+<link rel="canonical" href="https://sitemo.ph/">
+<meta name="theme-color" content="#0C0C0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sitemo.ph — Fast Websites for Fitness Professionals">
+<meta property="og:description" content="Fast, affordable websites for Filipino fitness professionals. Launch in days with optional domain and hosting included.">
+<meta property="og:url" content="https://sitemo.ph/">
+<meta property="og:image" content="https://sitemo.ph/og-sitemo.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sitemo.ph — Fast Websites for Fitness Professionals">
+<meta name="twitter:description" content="Fast, affordable websites for Filipino fitness professionals. Launch in days with optional domain and hosting included.">
+<meta name="twitter:image" content="https://sitemo.ph/og-sitemo.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0C0C0B;
+  --bg2: #141412;
+  --bg3: #1C1C19;
+  --lime: #D4FF47;
+  --orange: #FF4D1C;
+  --white: #F2F2ED;
+  --muted: #A8A89F;
+  --border: rgba(242,242,237,0.07);
+  --head: 'Space Grotesk', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(circle at top right, rgba(212,255,71,0.09), transparent 28%), var(--bg); color: var(--white); font-family: var(--body); overflow-x: hidden; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+  background: rgba(12,12,11,0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-icon {
+  width: 32px; height: 32px; background: var(--lime); border-radius: 6px;
+  position: relative; flex-shrink: 0;
+}
+.nav-icon::before, .nav-icon::after {
+  content: ''; position: absolute; background: #0C0C0B; border-radius: 2px;
+  left: 50%; transform: translateX(-50%);
+}
+.nav-icon::before { width: 16px; height: 2.5px; top: calc(50% - 4px); }
+.nav-icon::after { width: 10px; height: 2.5px; top: calc(50% + 3px); }
+.nav-wordmark { font-family: var(--head); font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--white); }
+.nav-wordmark span { color: var(--lime); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--lime); color: #0C0C0B; font-family: var(--head);
+  font-size: 14px; font-weight: 600; padding: 10px 22px; border-radius: 100px;
+  text-decoration: none; transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.85; }
+.nav-burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: transparent; border: 0; padding: 8px; }
+.nav-burger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.2s, opacity 0.2s; }
+.nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu {
+  position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+  background: rgba(12,12,11,0.98); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); padding: 16px 24px 24px;
+  display: none; flex-direction: column; gap: 10px;
+}
+.mobile-menu a {
+  color: var(--white); text-decoration: none; font-family: var(--head);
+  font-size: 16px; font-weight: 600; padding: 12px 0; border-bottom: 1px solid var(--border);
+}
+.mobile-menu a:last-child { border-bottom: 0; }
+.mobile-menu .mobile-menu-cta {
+  margin-top: 8px; background: var(--lime); color: #0C0C0B; border-radius: 999px;
+  padding: 14px 18px; text-align: center;
+}
+body.menu-open { overflow: hidden; }
+.section-split { display:grid; gap:80px; align-items:start; }
+.hero-shell { display:grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 420px); gap: 48px; align-items: end; }
+.hero-copy { max-width: 900px; }
+.hero-showcase {
+  position: relative; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(242,242,237,0.1); border-radius: 28px; padding: 22px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.35); backdrop-filter: blur(10px);
+}
+.hero-showcase::before {
+  content: ''; position: absolute; inset: 0; border-radius: 28px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(212,255,71,0.14), transparent 32%, transparent 70%, rgba(255,255,255,0.05));
+}
+.hero-browser { position: relative; background: #11110f; border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+.hero-browser-top { display:flex; align-items:center; gap:8px; padding: 14px 16px; border-bottom:1px solid var(--border); background: rgba(255,255,255,0.02); }
+.hero-dot { width:10px; height:10px; border-radius:50%; background: rgba(242,242,237,0.18); }
+.hero-address { margin-left: 6px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+.hero-browser-body { padding: 20px; display:grid; gap: 14px; }
+.hero-mini-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+.hero-panel {
+  background: linear-gradient(180deg, rgba(212,255,71,0.10), rgba(212,255,71,0.04));
+  border: 1px solid rgba(212,255,71,0.16); border-radius: 18px; padding: 20px;
+}
+.hero-panel h3 { font-family: var(--head); font-size: 26px; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 10px; }
+.hero-panel p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.hero-metrics { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-metric { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.hero-metric strong { display:block; font-family: var(--head); font-size: 20px; letter-spacing: -0.03em; margin-bottom: 4px; }
+.hero-metric span { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.hero-quote { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+.hero-quote p { font-size: 13px; line-height: 1.7; color: var(--white); }
+.hero-quote small { display:block; margin-top: 10px; color: var(--muted); font-size: 11px; }
+.section-split.timeline-layout { grid-template-columns:1fr 1fr; }
+.section-split.faq-layout { grid-template-columns:1fr 1.8fr; }
+.section-split.contact-layout { grid-template-columns:1fr 1.4fr; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+
+/* HERO */
+.hero {
+  min-height: 100vh; padding: 140px 48px 100px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(212,255,71,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,255,71,0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-blob {
+  position: absolute; top: 10%; right: -10%; width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(212,255,71,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--lime); margin-bottom: 28px;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--lime); }
+.hero h1 {
+  font-family: var(--head); font-size: clamp(48px, 7.5vw, 112px);
+  font-weight: 700; line-height: 0.95; letter-spacing: -0.04em;
+  max-width: 900px; margin-bottom: 32px;
+}
+.hero h1 em { font-style: normal; color: var(--lime); }
+.hero h1 .line-orange { color: var(--orange); }
+.hero-sub {
+  font-size: clamp(15px, 1.5vw, 18px); color: var(--muted); max-width: 520px;
+  line-height: 1.65; margin-bottom: 48px;
+}
+.hero-sub strong { color: var(--white); }
+.hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 80px; }
+.btn-primary-lg {
+  background: var(--lime); color: #0C0C0B; font-family: var(--head); font-size: 16px;
+  font-weight: 700; padding: 16px 32px; border-radius: 100px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  box-shadow: 0 0 40px rgba(212,255,71,0.25); transition: all 0.2s;
+}
+.btn-primary-lg:hover { box-shadow: 0 0 60px rgba(212,255,71,0.4); transform: translateY(-1px); }
+.btn-ghost-lg {
+  background: transparent; color: var(--white); font-family: var(--head); font-size: 15px;
+  font-weight: 500; padding: 16px 28px; border-radius: 100px; text-decoration: none;
+  border: 1px solid rgba(242,242,237,0.18); transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost-lg:hover { border-color: rgba(242,242,237,0.4); background: rgba(242,242,237,0.05); }
+.hero-proof {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  padding-top: 48px; border-top: 1px solid var(--border);
+}
+.proof-stat { }
+.proof-num {
+  font-family: var(--head); font-size: 36px; font-weight: 700;
+  letter-spacing: -0.03em; color: var(--white); line-height: 1;
+}
+.proof-num span { color: var(--lime); }
+.proof-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* LOGOS */
+.logos-section {
+  padding: 48px 48px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.logos-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 28px;
+}
+.logos-row {
+  display: flex; gap: 48px; align-items: center; justify-content: center;
+  flex-wrap: wrap;
+}
+.logo-pill {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 100px; padding: 12px 24px;
+  font-family: var(--head); font-size: 14px; font-weight: 600;
+  color: var(--muted); letter-spacing: -0.01em; white-space: nowrap;
+}
+
+/* SECTION WRAPPER */
+.section { padding: 100px 48px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.sec-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--lime); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-tag::before { content: ''; width: 24px; height: 1px; background: var(--lime); }
+.sec-h2 {
+  font-family: var(--head); font-size: clamp(32px, 4vw, 60px);
+  font-weight: 700; line-height: 1.0; letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+.sec-h2 em { font-style: normal; color: var(--lime); }
+.sec-sub { font-size: 16px; color: var(--muted); max-width: 520px; line-height: 1.65; margin-bottom: 56px; }
+
+/* HOW IT WORKS */
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+.step {
+  background: var(--bg2); padding: 36px 28px;
+  position: relative; overflow: hidden;
+  transition: background 0.2s;
+}
+.step:hover { background: var(--bg3); }
+.step-num {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.1em; margin-bottom: 24px;
+}
+.step-icon {
+  width: 48px; height: 48px; background: var(--bg3); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; font-size: 22px;
+}
+.step h3 {
+  font-family: var(--head); font-size: 18px; font-weight: 600;
+  margin-bottom: 10px; letter-spacing: -0.01em;
+}
+.step p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.step-connector {
+  position: absolute; top: 36px; right: -12px; z-index: 2;
+  width: 24px; height: 24px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--lime);
+}
+
+/* WHY SITEMO */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.why-card {
+  background: var(--bg2); padding: 40px; display: flex; gap: 28px;
+  transition: background 0.2s;
+}
+.why-card:hover { background: var(--bg3); }
+.why-card.featured { background: var(--lime); }
+.why-card.featured h3, .why-card.featured p, .why-card.featured .why-num { color: #0C0C0B; }
+.why-num { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; flex-shrink: 0; }
+.why-body h3 { font-family: var(--head); font-size: 20px; font-weight: 600; margin-bottom: 10px; letter-spacing: -0.01em; }
+.why-body p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.why-card.featured .why-body p { color: rgba(12,12,11,0.65); }
+
+/* PRICING */
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.price-card {
+  background: var(--bg2); padding: 40px;
+  position: relative; transition: background 0.2s;
+}
+.price-card:hover { background: var(--bg3); }
+.price-card.featured {
+  background: var(--bg3); border: 1px solid rgba(212,255,71,0.25);
+  box-shadow: 0 0 60px rgba(212,255,71,0.06);
+}
+.price-badge {
+  display: inline-block; background: var(--lime); color: #0C0C0B;
+  font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  margin-bottom: 20px;
+}
+.price-plan { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+.price-name { font-family: var(--head); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 24px; }
+.price-amount {
+  font-family: var(--head); font-size: clamp(36px, 3vw, 52px); font-weight: 700;
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; color: var(--lime);
+}
+.price-note { font-size: 12px; color: var(--muted); margin-bottom: 32px; }
+.price-features { list-style: none; margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; }
+.price-features li { font-size: 14px; display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
+.price-features li::before { content: '✓'; color: var(--lime); font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.price-features li.neg::before { content: '—'; color: var(--muted); }
+.price-features li.neg { color: var(--muted); }
+.price-btn {
+  width: 100%; padding: 14px; border-radius: 100px; font-family: var(--head);
+  font-size: 15px; font-weight: 600; cursor: pointer; text-align: center;
+  text-decoration: none; display: block; transition: all 0.2s;
+}
+.price-btn-primary { background: var(--lime); color: #0C0C0B; border: none; }
+.price-btn-primary:hover { opacity: 0.85; }
+.price-btn-ghost { background: transparent; color: var(--white); border: 1px solid rgba(242,242,237,0.18); }
+.price-btn-ghost:hover { border-color: rgba(242,242,237,0.4); }
+.price-guarantee {
+  text-align: center; margin-top: 32px; font-size: 13px; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.price-guarantee::before { content: ''; width: 4px; height: 4px; background: var(--lime); border-radius: 50%; flex-shrink: 0; }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.testi-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 16px;
+  padding: 32px;
+}
+.testi-stars { color: var(--lime); font-size: 14px; letter-spacing: 2px; margin-bottom: 20px; }
+.testi-quote { font-size: 15px; line-height: 1.7; color: var(--white); margin-bottom: 28px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--bg3);
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  font-family: var(--head); font-size: 14px; font-weight: 700; color: var(--lime);
+  flex-shrink: 0;
+}
+.testi-name { font-size: 14px; font-weight: 600; }
+.testi-role { font-size: 12px; color: var(--muted); }
+
+/* PROCESS TIMELINE */
+.timeline { position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 24px; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.timeline-item {
+  display: flex; gap: 32px; padding: 0 0 48px;
+  position: relative;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  width: 48px; height: 48px; background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-family: var(--mono); font-size: 11px; color: var(--lime);
+  position: relative; z-index: 1;
+}
+.timeline-item.active .timeline-dot {
+  background: var(--lime); color: #0C0C0B; border-color: var(--lime);
+  box-shadow: 0 0 30px rgba(212,255,71,0.3);
+}
+.timeline-content { padding-top: 10px; }
+.timeline-content h3 { font-family: var(--head); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+.timeline-content p { font-size: 14px; color: var(--muted); line-height: 1.65; max-width: 500px; }
+.timeline-day { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 6px; letter-spacing: 0.1em; }
+
+/* FAQ */
+.faq-item {
+  border-bottom: 1px solid var(--border); overflow: hidden;
+}
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 0; cursor: pointer; gap: 24px;
+}
+.faq-q h3 { font-family: var(--head); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.faq-toggle {
+  width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px; color: var(--muted); transition: all 0.2s;
+}
+.faq-item.open .faq-toggle { background: var(--lime); color: #0C0C0B; border-color: var(--lime); transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; }
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 28px; }
+.faq-a p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 680px; }
+
+/* CTA SECTION */
+.cta-section {
+  margin: 0 48px 80px; background: var(--lime); border-radius: 24px;
+  padding: 80px 60px; display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap; overflow: hidden; position: relative;
+}
+.cta-grid-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.cta-text h2 {
+  font-family: var(--head); font-size: clamp(28px, 3.5vw, 52px); font-weight: 700;
+  letter-spacing: -0.03em; color: #0C0C0B; line-height: 1.05; margin-bottom: 12px;
+}
+.cta-text p { font-size: 16px; color: rgba(12,12,11,0.65); max-width: 420px; line-height: 1.6; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-dark {
+  background: #0C0C0B; color: var(--lime); font-family: var(--head); font-size: 15px;
+  font-weight: 700; padding: 16px 32px; border-radius: 100px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s;
+}
+.btn-dark:hover { opacity: 0.85; }
+.btn-dark-ghost {
+  background: transparent; color: #0C0C0B; font-family: var(--head); font-size: 15px;
+  font-weight: 600; padding: 16px 28px; border-radius: 100px; text-decoration: none;
+  border: 1px solid rgba(12,12,11,0.25); transition: background 0.2s;
+}
+.btn-dark-ghost:hover { background: rgba(12,12,11,0.08); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border); padding: 60px 48px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.footer-brand p { font-size: 14px; color: var(--muted); max-width: 280px; line-height: 1.65; margin-top: 16px; }
+.footer-brand .footer-logo { display: flex; align-items: center; gap: 10px; }
+.footer-col h4 { font-family: var(--head); font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col ul li a { font-size: 14px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--white); }
+.footer-bottom {
+  padding-top: 28px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom p { font-size: 13px; color: var(--muted); }
+.footer-bottom span { color: var(--lime); }
+
+/* CYCLING WORD */
+.cycle-wrap {
+  display: inline-block; overflow: hidden;
+  vertical-align: bottom; position: relative;
+  height: 1.05em; line-height: 1;
+}
+.cycle-word {
+  display: inline-block; color: var(--lime);
+  will-change: transform, opacity;
+}
+.cycle-word.slide-out {
+  animation: cycleOut 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.cycle-word.slide-in {
+  animation: cycleIn 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes cycleOut {
+  0%   { transform: translateY(0);     opacity: 1; }
+  100% { transform: translateY(-110%); opacity: 0; }
+}
+@keyframes cycleIn {
+  0%   { transform: translateY(110%);  opacity: 0; }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+/* SCROLL INDICATOR */
+.scroll-cue {
+  position: absolute; bottom: 40px; left: 48px;
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 32px; height: 1px; background: var(--muted);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%, 100% { width: 32px; opacity: 1; }
+  50% { width: 16px; opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media(max-width: 900px) {
+  nav { padding: 0 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  .mobile-menu.show { display: flex; }
+  .hero { padding: 120px 24px 80px; }
+  .section { padding: 72px 24px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .section-split, .section-split.timeline-layout, .section-split.faq-layout, .section-split.contact-layout, .form-row, .hero-shell { grid-template-columns: 1fr; gap: 32px; }
+  .cta-section { margin: 0 24px 60px; padding: 48px 32px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .logos-section { padding: 36px 24px; }
+  .scroll-cue { left: 24px; bottom: 24px; }
+}
+@media(max-width: 600px) {
+  .steps { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-proof { gap: 28px; }
+  .hero h1 { font-size: clamp(40px, 14vw, 64px); }
+  .hero-actions a, .btn-primary-lg, .btn-ghost-lg, .btn-dark, .btn-dark-ghost { width: 100%; justify-content: center; }
+  .cta-section { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-icon"></div>
+    <div class="nav-wordmark">sitemo<span>.ph</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#why">Why Sitemo</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Get started →</a>
+  <button class="nav-burger" onclick="toggleMobileMenu(this)" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#how" onclick="closeMobileMenu()">How it works</a>
+  <a href="#why" onclick="closeMobileMenu()">Why Sitemo</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#pricing" class="mobile-menu-cta" onclick="closeMobileMenu()">Get started →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-shell">
+    <div class="hero-copy">
+      <div class="hero-tag">For trainers, coaches & studios</div>
+      <h1>Your <em>fitness website</em>,<br>live in days.<br>Best for <span class="cycle-wrap"><span class="cycle-word"></span></span></h1>
+      <p class="hero-sub">
+        Fast, modern websites for Filipino fitness professionals who want to look legit online without agency drama. <strong>Quick turnaround, affordable one-time pricing, and domain + hosting can be fully handled for you</strong> so you can launch fast and start getting inquiries.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary-lg">See our packages →</a>
+        <a href="#how" class="btn-ghost-lg">How it works ↓</a>
+      </div>
+
+      <div class="hero-proof">
+        <div class="proof-stat">
+          <div class="proof-num">3–5<span>d</span></div>
+          <div class="proof-label">typical launch window</div>
+        </div>
+        <div class="proof-stat">
+          <div class="proof-num">₱18k</div>
+          <div class="proof-label">done-for-you package with domain + hosting</div>
+        </div>
+        <div class="proof-stat">
+          <div class="proof-num">0</div>
+          <div class="proof-label">hidden setup fees or forced retainers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-showcase" aria-label="Sitemo preview card">
+      <div class="hero-browser">
+        <div class="hero-browser-top">
+          <span class="hero-dot"></span><span class="hero-dot"></span><span class="hero-dot"></span>
+          <span class="hero-address">sitemo.ph / launch-fast</span>
+        </div>
+        <div class="hero-browser-body">
+          <div class="hero-mini-tag">Done-for-you launch</div>
+          <div class="hero-panel">
+            <h3>Clean. Credible. Built to convert.</h3>
+            <p>Premium-feeling websites for fitness brands that need to look trustworthy on mobile from day one.</p>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>Mobile-first</strong>
+              <span>Built for the screens your clients actually use.</span>
+            </div>
+            <div class="hero-metric">
+              <strong>Launch-ready</strong>
+              <span>Domain, hosting, and setup can be handled for you.</span>
+            </div>
+          </div>
+          <div class="hero-quote">
+            <p>“Exactly what I needed — looked premium, launched fast, and I didn’t have to figure out the tech myself.”</p>
+            <small>— typical Sitemo client outcome</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<section class="logos-section" aria-label="Trust highlights">
+  <div class="logos-label">Built for serious fitness brands</div>
+  <div class="logos-row">
+    <div class="logo-pill">Quick turnaround</div>
+    <div class="logo-pill">One-time pricing</div>
+    <div class="logo-pill">Mobile-first design</div>
+    <div class="logo-pill">Domain + hosting available</div>
+    <div class="logo-pill">Full handover</div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="sec-tag">Process</div>
+    <h2 class="sec-h2">Simple.<br><em>Honest. Fast.</em></h2>
+    <p class="sec-sub">Four steps from your first message to your site going live. No confusing briefs, no endless revisions, no surprise invoices at the end.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <div class="step-icon">📋</div>
+        <h3>You fill a short brief</h3>
+        <p>A 10-minute form. Tell us about your services, your clients, and what you need. That's it.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <div class="step-icon">🎨</div>
+        <h3>We design & build</h3>
+        <p>Our team creates your site in 3–5 business days. Mobile-first, fast-loading, booking-ready.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <div class="step-icon">✏️</div>
+        <h3>You review & approve</h3>
+        <p>Two rounds of revisions included. You see it, you love it, you tell us what to tweak.</p>
+        <div class="step-connector">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <div class="step-icon">🚀</div>
+        <h3>We launch it live</h3>
+        <p>Your site goes live. We hand over all access, no strings attached. You own everything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SITEMO -->
+<section class="section" id="why" style="background:var(--bg2);padding-top:100px;padding-bottom:100px;">
+  <div class="section-inner">
+    <div class="sec-tag">Why Sitemo</div>
+    <h2 class="sec-h2">Built for coaches.<br><em>Not corporates.</em></h2>
+    <p class="sec-sub">We only build websites for fitness professionals. That focus helps us move faster, write stronger sales copy, and launch cleaner sites than generic agencies juggling ten different industries.</p>
+    <div class="why-grid">
+      <div class="why-card featured">
+        <div class="why-num">01</div>
+        <div class="why-body">
+          <h3>One flat price. Nothing hidden.</h3>
+          <p>The price you see is the price you pay. No setup fees, no "optional" add-ons pushed at checkout, no maintenance retainers forced on you. What's in the package is what you get.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-body">
+          <h3>You own your site completely</h3>
+          <p>Full code, full domain, full hosting credentials. We hand over everything on launch day. You're never locked in to us. Switch hosts, hire a developer — it's your property.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-body">
+          <h3>Designed for Filipino trainers and fitness studios</h3>
+          <p>We understand the local market — mobile-first browsing, Messenger/Viber habits, GCash-friendly customer journeys, and easy booking flows that match how clients actually inquire.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-body">
+          <h3>Launch fast without chasing freelancers</h3>
+          <p>Most agencies take 4–8 weeks. We move fast because we use a proven system built specifically for fitness sites — so you get a polished launch without weeks of back-and-forth.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-body">
+          <h3>Mobile-first, Google-optimised</h3>
+          <p>Your clients are on their phones. Every site we build scores 90+ on Google PageSpeed. Fast, responsive, and SEO-ready from day one.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <div class="why-body">
+          <h3>Real human support</h3>
+          <p>Message us on Viber or Messenger. You get a real person, not a ticket system. Questions answered fast, with calm hand-holding for non-technical owners from kickoff to launch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-inner">
+    <div class="sec-tag">Pricing</div>
+    <h2 class="sec-h2">Straight-up<br><em>honest pricing.</em></h2>
+    <p class="sec-sub">Three clear packages built for speed, affordability, and easy launch. If you want the simplest path, Package 2 is the done-for-you option with domain name + hosting already included.</p>
+    <div class="pricing-grid" style="margin-bottom:24px;">
+
+      <!-- PACKAGE 1 -->
+      <div class="price-card">
+        <div class="price-plan">Package 1</div>
+        <div class="price-name">Starter Website</div>
+        <div class="price-amount">₱12,000</div>
+        <div class="price-note">One-time · Best if you already have your own domain & hosting ready</div>
+        <ul class="price-features">
+          <li>1 custom website</li>
+          <li>Desktop & mobile-responsive design</li>
+          <li>Personalized branding — your colors & fonts</li>
+          <li>Trainer bio / About section</li>
+          <li>Programs & services section</li>
+          <li>Testimonials & results section</li>
+          <li>Contact / inquiry form</li>
+          <li>Calendly or booking button integration</li>
+          <li>Basic copywriting for your content</li>
+          <li>1–2 rounds of content revisions</li>
+          <li>HTML file — yours to keep forever</li>
+          <li>2 weeks post-launch support</li>
+          <li class="neg">Domain & hosting (not included)</li>
+          <li class="neg">No online payment integration</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-ghost">Get started</a>
+      </div>
+
+      <!-- PACKAGE 2 -->
+      <div class="price-card featured">
+        <div class="price-badge">Most popular</div>
+        <div class="price-plan">Package 2</div>
+        <div class="price-name">Done-For-You Launch</div>
+        <div class="price-amount">₱18,000</div>
+        <div class="price-note">One-time · 1 year domain name & hosting included · Best for owners who want the easiest setup</div>
+        <ul class="price-features">
+          <li>Everything in Package 1</li>
+          <li>Domain name registration — 1 year included</li>
+          <li>Website hosting — 1 year included</li>
+          <li>Domain & hosting setup handled for you</li>
+          <li>Business email / DNS connection assistance</li>
+          <li>Launch support until your site is live</li>
+          <li>Best choice if you want us to handle the technical parts</li>
+          <li class="neg">No online payment integration</li>
+        </ul>
+        <div style="margin-top:auto;"></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:20px;padding:12px;background:var(--bg);border-radius:8px;line-height:1.6;">
+          <strong style="color:var(--white);display:block;margin-bottom:4px;">Why most clients pick this:</strong>
+          It is the easiest yes — we build the site, register the domain, set up the hosting, and help you get live without the usual tech hassle.
+        </div>
+        <a href="#" class="price-btn price-btn-primary">Get started →</a>
+      </div>
+
+      <!-- PACKAGE 3 -->
+      <div class="price-card">
+        <div class="price-plan">Package 3</div>
+        <div class="price-name">Custom Growth Website</div>
+        <div class="price-amount" style="font-size:clamp(28px,2.5vw,40px);">From ₱25,000</div>
+        <div class="price-note">Fully custom · WordPress · Editable</div>
+        <ul class="price-features">
+          <li>Unlimited pages</li>
+          <li>Premium 100% custom design</li>
+          <li>WordPress CMS — edit content yourself</li>
+          <li>Blog / news section</li>
+          <li>Advanced booking & scheduling</li>
+          <li>SEO-optimised structure</li>
+          <li>Google Analytics & Search Console setup</li>
+          <li>Priority post-launch support</li>
+          <li>Fully editable — no developer needed</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-ghost">Talk to us</a>
+      </div>
+
+    </div>
+    <p class="price-guarantee">All packages include personalized branding, mobile-responsive design, booking integration, sales-focused copy structure, and full file handover. Package 2 already includes domain name + hosting for 1 year — making it the smoothest done-for-you launch.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-split timeline-layout">
+      <div>
+        <div class="sec-tag">Timeline</div>
+        <h2 class="sec-h2" style="margin-bottom:16px;">7 days,<br><em>start to live.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:40px;">Here's exactly what happens after you pay. Clear milestones, quick turnaround, and no disappearing act in the middle of your project.</p>
+        <a href="#pricing" class="btn-primary-lg" style="font-size:14px;padding:13px 26px;">Start your project →</a>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item active">
+          <div class="timeline-dot">D1</div>
+          <div class="timeline-content">
+            <div class="timeline-day">DAY 1</div>
+            <h3>Brief & kickoff</h3>
+            <p>You complete the onboarding form. We confirm your scope and start immediately. No waiting around.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D2</div>
+          <div class="timeline-content">
+            <div class="timeline-day">DAYS 2–3</div>
+            <h3>Design & development</h3>
+            <p>Your site takes shape. We build desktop and mobile together from the start — no afterthought responsiveness.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D4</div>
+          <div class="timeline-content">
+            <div class="timeline-day">DAY 4</div>
+            <h3>Your review</h3>
+            <p>We send you a live preview link. You review, we revise. Two rounds included in every package.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">D5</div>
+          <div class="timeline-content">
+            <div class="timeline-day">DAY 5</div>
+            <h3>Go live 🚀</h3>
+            <p>Your site is live on your domain. We hand over all credentials. You're done. We're here if you need us.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-inner">
+    <div class="sec-tag">Client Stories</div>
+    <h2 class="sec-h2" style="margin-bottom:48px;">Fast launches.<br><em>Real trust.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"My site was live in 4 days. I've tried two agencies before Sitemo and both took months and charged me for extras I didn't ask for. Never again."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RD</div>
+          <div>
+            <div class="testi-name">Renz Dela Cruz</div>
+            <div class="testi-role">Certified Personal Trainer, Makati</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Finally a web team that actually gets fitness. They knew what booking plugins work, what clients want to see first, and how to write copy that converts. Worth every peso."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MG</div>
+          <div>
+            <div class="testi-name">Marie Garcia</div>
+            <div class="testi-role">Owner, ZenFlow Yoga Studio, BGC</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"We have 3 branches and managing our old site was a nightmare. Sitemo built us a proper multi-location setup with a class schedule and GCash integration. We've doubled online inquiries."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JP</div>
+          <div>
+            <div class="testi-name">Jun Parungao</div>
+            <div class="testi-role">GM, IronPH Gym, Quezon City</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-split faq-layout">
+      <div>
+        <div class="sec-tag">FAQ</div>
+        <h2 class="sec-h2" style="margin-bottom:16px;">You asked.<br><em>We answer.</em></h2>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Got a question that's not here? Message us on Messenger or Viber — we reply within the hour.</p>
+      </div>
+      <div>
+        <div class="faq-item open">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <h3>Is the price really all-inclusive?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-a"><p>Yes. The price shown covers design, development, revisions, domain connection, and SSL setup. If you choose Package 2, your domain name and hosting for 1 year are already included. If you choose Package 1, we can still guide you through setup with your preferred provider.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <h3>Do I need to know anything about websites?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-a"><p>Not at all. If you can describe your services and send us your photos and logo, we handle the rest. We've worked with trainers who had zero tech background. Our onboarding form is written in plain language, no jargon.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <h3>What if I want changes after launch?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-a"><p>Minor text or image changes are free for 30 days after launch (Pro plan). After that, we offer an affordable monthly maintenance add-on, or you can hire any developer since you own the full codebase. We don't hold your site hostage.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <h3>Can you integrate my existing booking system?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-a"><p>Yes. We've integrated Mindbody, Calendly, SimplyBook, custom Google Calendar links, and manual booking forms. If you use something else, tell us and we'll check compatibility during your brief.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <h3>What if I'm not happy with the design?</h3>
+            <div class="faq-toggle">+</div>
+          </div>
+          <div class="faq-a"><p>We include 2–3 rounds of revisions depending on your plan. In our 120+ projects, we've never had a client who didn't get a result they were happy with. But if something's genuinely wrong, we'll fix it — that's our word.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:var(--bg2);">
+  <div class="section-inner">
+    <div class="section-split contact-layout">
+
+      <!-- LEFT -->
+      <div>
+        <div class="sec-tag">Contact</div>
+        <h2 class="sec-h2" style="margin-bottom:16px;">Let's build<br><em>your site.</em></h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:40px;">Fill out the form and we'll get back to you within the same day. No hard sell — just a quick, clear conversation about what you need and which package makes sense.</p>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">💬</div>
+            <div>
+              <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:4px;">Messenger</div>
+              <div style="font-size:13px;color:var(--muted);">m.me/sitemo.ph</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">📱</div>
+            <div>
+              <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:4px;">Viber / SMS</div>
+              <div style="font-size:13px;color:var(--muted);">+63 XXX XXX XXXX</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">✉️</div>
+            <div>
+              <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:4px;">Email</div>
+              <div style="font-size:13px;color:var(--muted);"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f8909d949497b88b918c9d9597d68890">[email&#160;protected]</a></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;">📍</div>
+            <div>
+              <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:4px;">Based in</div>
+              <div style="font-size:13px;color:var(--muted);">Manila, Philippines</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — FORM -->
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:40px;">
+        <form id="contact-form" onsubmit="handleSubmit(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="Juan dela Cruz" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="juan@gym.ph" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone / Viber</label>
+              <input class="form-input" type="tel" placeholder="+63 9XX XXX XXXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Business Type</label>
+              <select class="form-input form-select">
+                <option value="" disabled selected>Select type</option>
+                <option>Personal Trainer</option>
+                <option>Yoga Studio</option>
+                <option>Fitness Gym</option>
+                <option>Dance Studio</option>
+                <option>Sports Coach</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label">Package Interested In</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <label class="pkg-opt"><input type="radio" name="package" value="1"><span>Starter Website — ₱12,000</span></label>
+              <label class="pkg-opt"><input type="radio" name="package" value="2"><span>Done-For-You Launch — ₱18,000</span></label>
+              <label class="pkg-opt"><input type="radio" name="package" value="3"><span>Custom Growth Website — ₱25,000+</span></label>
+              <label class="pkg-opt"><input type="radio" name="package" value="0"><span>Not sure yet</span></label>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:24px;">
+            <label class="form-label">Tell us about your project</label>
+            <textarea class="form-input form-textarea" placeholder="What's your business? What do you need on your site? Any deadline?" rows="4"></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-submit-btn">
+            <span id="form-btn-text">Send message →</span>
+          </button>
+          <div id="form-success" style="display:none;margin-top:20px;padding:16px;background:rgba(212,255,71,0.08);border:1px solid rgba(212,255,71,0.2);border-radius:10px;">
+            <div style="font-family:var(--head);font-size:15px;font-weight:600;color:var(--lime);margin-bottom:4px;">Message sent! ✓</div>
+            <div style="font-size:13px;color:var(--muted);">We'll get back to you within the same day. Check your email or Messenger.</div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.form-group { display:flex; flex-direction:column; }
+.form-label { font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+.form-input {
+  background:var(--bg2); border:1px solid var(--border); border-radius:8px;
+  padding:12px 16px; font-family:var(--body); font-size:14px; color:var(--white);
+  outline:none; transition:border-color 0.2s; width:100%;
+}
+.form-input::placeholder { color:var(--muted); }
+.form-input:focus { border-color:rgba(212,255,71,0.4); }
+.form-select { appearance:none; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B65' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px; }
+.form-select option { background:var(--bg2); color:var(--white); }
+.form-textarea { resize:vertical; min-height:100px; }
+.pkg-opt { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.pkg-opt input { display:none; }
+.pkg-opt span {
+  font-size:13px; color:var(--muted); padding:8px 14px; border-radius:100px;
+  border:1px solid var(--border); transition:all 0.15s; white-space:nowrap;
+}
+.pkg-opt input:checked + span { background:var(--lime); color:#0C0C0B; border-color:var(--lime); font-weight:600; }
+.pkg-opt:hover span { border-color:var(--muted); color:var(--white); }
+.form-submit {
+  width:100%; padding:15px; background:var(--lime); color:#0C0C0B;
+  font-family:var(--head); font-size:15px; font-weight:700; border:none;
+  border-radius:100px; cursor:pointer; transition:all 0.2s;
+  box-shadow:0 0 30px rgba(212,255,71,0.2);
+}
+.form-submit:hover { opacity:0.88; box-shadow:0 0 50px rgba(212,255,71,0.35); }
+.form-submit:disabled { opacity:0.5; cursor:not-allowed; }
+</style>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('form-submit-btn');
+  const txt = document.getElementById('form-btn-text');
+  btn.disabled = true;
+  txt.textContent = 'Sending…';
+  setTimeout(() => {
+    document.getElementById('contact-form').style.opacity = '0.4';
+    document.getElementById('contact-form').style.pointerEvents = 'none';
+    document.getElementById('form-success').style.display = 'block';
+    btn.style.display = 'none';
+  }, 1200);
+}
+</script>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-grid-bg"></div>
+  <div class="cta-text" style="position:relative;">
+    <h2>Ready to get<br>your site live?</h2>
+    <p>Join the Filipino fitness professionals and studios who want a website that looks credible, launches fast, and keeps the technical setup simple with domain + hosting handled.</p>
+  </div>
+  <div class="cta-actions" style="position:relative;">
+    <a href="#pricing" class="btn-dark">View packages →</a>
+    <a href="/cdn-cgi/l/email-protection#aec6cbc2c2c1eeddc7dacbc3c180dec6" class="btn-dark-ghost">Message us</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="nav-icon" style="width:28px;height:28px;"></div>
+          <div class="nav-wordmark" style="font-size:18px;">sitemo<span>.ph</span></div>
+        </div>
+        <p>Fast, affordable websites for Filipino fitness professionals — with strong sales copy, quick turnaround, and optional domain + hosting included.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Solo Trainer Sites</a></li>
+          <li><a href="#">Gym & Studio Sites</a></li>
+          <li><a href="#">Multi-location</a></li>
+          <li><a href="#">Site Redesigns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">Why Sitemo</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#how">Process</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://m.me/sitemo.ph">Messenger</a></li>
+          <li><a href="#contact">Contact form</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#aac2cfc6c6c5ead9c3decfc7c584dac2"><span class="__cf_email__" data-cfemail="244c4148484b64574d5041494b0a544c">[email&#160;protected]</span></a></li>
+          <li><a href="#contact">Manila, PH</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>Sitemo.ph</span> · All rights reserved · Manila, Philippines</p>
+      <p>Privacy Policy · Terms of Service</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CYCLING WORD
+const cycleWords = [
+  'Certified Personal Trainers',
+  'Yoga Studios',
+  'Fitness Studios',
+  'Dance Studios',
+  'and more'
+];
+let cycleIdx = 0;
+const cycleEl = document.querySelector('.cycle-word');
+if (cycleEl) {
+  cycleEl.textContent = cycleWords[0];
+  setInterval(() => {
+    cycleEl.classList.remove('slide-in');
+    cycleEl.classList.add('slide-out');
+    setTimeout(() => {
+      cycleIdx = (cycleIdx + 1) % cycleWords.length;
+      cycleEl.textContent = cycleWords[cycleIdx];
+      cycleEl.classList.remove('slide-out');
+      cycleEl.classList.add('slide-in');
+    }, 400);
+  }, 2500);
+}
+
+// FAQ
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function toggleMobileMenu(btn) {
+  const menu = document.getElementById('mobile-menu');
+  const isOpen = menu.classList.toggle('show');
+  btn.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  document.body.classList.toggle('menu-open', isOpen);
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.querySelector('.nav-burger');
+  if (!menu || !btn) return;
+  menu.classList.remove('show');
+  btn.classList.remove('open');
+  btn.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('menu-open');
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 40 ? 'rgba(12,12,11,0.97)' : 'rgba(12,12,11,0.85)';
+});
+
+// Persist scroll position
+window.addEventListener('beforeunload', () => localStorage.setItem('sitemo_scroll', window.scrollY));
+const saved = localStorage.getItem('sitemo_scroll');
+if (saved) setTimeout(() => window.scrollTo(0, parseInt(saved)), 50);
+</script>
+</body>
+</html>
